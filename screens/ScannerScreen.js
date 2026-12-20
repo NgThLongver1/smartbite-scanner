@@ -14,7 +14,7 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useFoodStore } from '../store/useFoodStore';
 
 const SAMPLE_BARCODES = [
-  { label: 'Valio Quark (High Protein)', code: '6408430000104' },
+  { label: 'Valio Skim Milk (Low Sugar)', code: '6408430000104' },
   { label: 'Nutella (High Sugar)', code: '3017620422003' },
   { label: 'Oat Drink (Low Sugar)', code: '7394376616228' },
 ];

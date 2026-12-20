@@ -25,16 +25,16 @@ A cross-platform mobile application built with **React Native (Expo)** that help
 
 ## Tech Stack
 
-- **Framework:** React Native with Expo (SDK 58)
+- **Framework:** React Native with Expo (SDK 58, ~58.1.4)
 - **Target Platform:** Android (tested on physical Android device via Expo Go)
 - **Navigation:** React Navigation (`@react-navigation/native-stack`)
 - **State Management & Persistence:** Zustand + `@react-native-async-storage/async-storage`
 - **Hardware & Permissions:** `expo-camera` (`CameraView` & `useCameraPermissions`)
-- **External Data Source:** Open Food Facts REST API v2 (`[https://world.openfoodfacts.org/api/v2/product/](https://world.openfoodfacts.org/api/v2/product/){barcode}.json`)
+- **External Data Source:** Open Food Facts REST API v2 (`https://world.openfoodfacts.org/api/v2/product/{barcode}.json`)
 
 ## Prerequisites & Tools
 
-- **Node.js:** v18.0 or newer (tested on Node.js v20)
+- **Node.js:** Tested on v26.13.0
 - **Package Manager:** npm
 - **Mobile Runtime:** Expo Go app on Android (or Android Studio Emulator)
 
@@ -46,7 +46,7 @@ No API keys, secrets, or `.env` files are required to run this application. Smar
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/NgThLongver1/smartbite-scanner.git
+   git clone [https://github.com/NgThLongver1/smartbite-scanner.git](https://github.com/NgThLongver1/smartbite-scanner.git)
    cd smartbite-scanner
    ```
 
@@ -62,7 +62,7 @@ No API keys, secrets, or `.env` files are required to run this application. Smar
 
 4. **Run on device:**
    - Scan the QR code displayed in the terminal using **Expo Go** on Android.
-   - Grant camera permission when prompted, or use the manual input field / quick test barcode chips (`Valio Quark`, `Nutella`, `Oat Drink`) to test immediately.
+   - Grant camera permission when prompted, or use the manual input field / quick test barcode chips (`Valio Skim Milk`, `Nutella`, `Oat Drink`) to test immediately.
 
 ## Project Structure
 
@@ -77,10 +77,16 @@ smartbite-scanner/
 │   └── useFoodStore.js           # Zustand store with AsyncStorage persist middleware
 ├── Screenshots/                  # App screenshots and 1-page overview PDF
 ├── app.json                      # Expo application configuration
-└── package.json                  # Project dependencies and scripts
+├── package.json                  # Project dependencies and scripts
+├── README.md                     # Setup instructions and project overview
+└── AI_LOG.md                     # Log of AI-assisted development and verification
 ```
 
 ## Known Limitations
 
 - **Community Database Coverage:** Because Open Food Facts relies on crowdsourced entries, some regional products return accurate nutritional values without a front product image, or may occasionally miss certain macronutrient fields (handled gracefully with `N/A` fallbacks).
 - **Immediate Navigation on Scan:** Once a valid barcode is detected by the camera, the app immediately fetches data and navigates to the details screen; a short cooldown timer prevents duplicate requests.
+
+## AI Usage Log
+
+Details of AI-assisted architecture, troubleshooting, and verification steps are documented in [`AI_LOG.md`](./AI_LOG.md).
